@@ -26,17 +26,18 @@ public class LocalPlayerController : MonoBehaviour
     {
         this.rb = this.GetComponent<Rigidbody2D>();
         this.playerInputActions = new PlayerInputActions();
-        this.playerInputActions.Player.Enable();
     }
 
     private void OnEnable()
     {
         this.playerMovedHandler.PlayerMoved += OnPlayerMoved;
+        this.playerInputActions.Player.Enable();
     }
 
     private void OnDisable()
     {
         this.playerMovedHandler.PlayerMoved -= OnPlayerMoved;
+        this.playerInputActions.Player.Disable();
     }
 
     private void Update()

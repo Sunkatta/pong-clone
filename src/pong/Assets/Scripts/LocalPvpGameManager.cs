@@ -67,7 +67,7 @@ public class LocalPvpGameManager : MonoBehaviour
 
         Destroy(this.ball);
 
-        foreach (var player in FindObjectsByType<LocalPlayerController>(FindObjectsSortMode.None))
+        foreach (var player in FindObjectsByType<LocalPlayerController>())
         {
             Destroy(player.gameObject);
         }
