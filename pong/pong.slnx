@@ -1,14 +1,20 @@
 <Solution>
   <Folder Name="/src/" />
-  <Folder Name="/src/Application/" />
+  <Folder Name="/src/Application/">
+    <Project Path="src/Application/Application/Application.csproj" Id="2f99499f-2e61-48cc-ba0a-3349d0788c54" />
+  </Folder>
   <Folder Name="/src/Domain/">
     <Project Path="src/Domain/Domain/Domain.csproj" Id="95c04bac-6e10-47ff-b828-32b739680bc9" />
   </Folder>
-  <Folder Name="/src/Infrastructure/" />
-  <Folder Name="/src/Persistence/" />
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="src/Infrastructure/Infrastructure/Infrastructure.csproj" Id="3c324323-7ead-4c3e-9df9-3d5c857927b1" />
+  </Folder>
+  <Folder Name="/src/Persistence/">
+    <Project Path="src/Persistence/Persistence/Persistence.csproj" Id="460283b7-49b8-43de-8af3-b19a1c1ebaee" />
+  </Folder>
   <Folder Name="/src/Presentation/" />
   <Folder Name="/src/Presentation/Unity/">
-    <Project Path="src/Presentation/Unity/pong/Assembly-CSharp.csproj" />
+    <Project Path="src/Presentation/Unity/pong/MainModule.csproj" Id="6d6b5999-0ee6-8388-7c51-a8be2cd97b30" />
   </Folder>
   <Folder Name="/tests/" />
 </Solution>
