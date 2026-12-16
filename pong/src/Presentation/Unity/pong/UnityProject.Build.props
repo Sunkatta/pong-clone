@@ -1,0 +1,16 @@
+<Project>
+
+  <PropertyGroup>
+    <ExternalProjectsRoot>
+      $([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\..\'))
+    </ExternalProjectsRoot>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(AssemblyName)' == 'Assembly-CSharp'">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\..\..\Application\Application\Application.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\..\..\Domain\Domain\Domain.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\..\..\Infrastructure\Infrastructure\Infrastructure.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\..\..\Persistence\Persistence\Persistence.csproj" />
+  </ItemGroup>
+
+</Project>

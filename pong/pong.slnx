@@ -13,8 +13,6 @@
     <Project Path="src/Persistence/Persistence/Persistence.csproj" Id="460283b7-49b8-43de-8af3-b19a1c1ebaee" />
   </Folder>
   <Folder Name="/src/Presentation/" />
-  <Folder Name="/src/Presentation/Unity/">
-    <Project Path="src/Presentation/Unity/pong/MainModule.csproj" Id="6d6b5999-0ee6-8388-7c51-a8be2cd97b30" />
-  </Folder>
+  <Folder Name="/src/Presentation/Unity/" />
   <Folder Name="/tests/" />
 </Solution>
