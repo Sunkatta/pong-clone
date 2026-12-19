@@ -1,22 +1,25 @@
-using Pong.Domain.Aggregates;
-
-public class GameService : IGameService
+namespace Pong.Persistence.Services
 {
-    private GameAggregate gameAggregate;
+    using Pong.Domain.Aggregates;
 
-    public string Create(GameAggregate gameAggregate)
+    public class GameService : IGameService
     {
-        this.gameAggregate = gameAggregate;
-        return gameAggregate.Id;
-    }
+        private GameAggregate gameAggregate;
 
-    public GameAggregate GetById(string id)
-    {
-        if (this.gameAggregate == null || this.gameAggregate.Id != id)
+        public string Create(GameAggregate gameAggregate)
         {
-            return null;
-        } 
+            this.gameAggregate = gameAggregate;
+            return gameAggregate.Id;
+        }
 
-        return this.gameAggregate;
+        public GameAggregate GetById(string id)
+        {
+            if (this.gameAggregate == null || this.gameAggregate.Id != id)
+            {
+                return null;
+            }
+
+            return this.gameAggregate;
+        }
     }
 }

@@ -10,7 +10,7 @@
     <Project Path="src/Infrastructure/Infrastructure/Infrastructure.csproj" Id="3c324323-7ead-4c3e-9df9-3d5c857927b1" />
   </Folder>
   <Folder Name="/src/Persistence/">
-    <Project Path="src/Persistence/Persistence/Persistence.csproj" Id="460283b7-49b8-43de-8af3-b19a1c1ebaee" />
+    <Project Path="src/Persistence/Persistence/Pong.Persistence.csproj" Id="460283b7-49b8-43de-8af3-b19a1c1ebaee" />
   </Folder>
   <Folder Name="/src/Presentation/" />
   <Folder Name="/src/Presentation/Unity/" />
