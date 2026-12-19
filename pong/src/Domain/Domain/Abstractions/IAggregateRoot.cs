@@ -1,3 +1,6 @@
-public interface IAggregateRoot
+namespace Pong.Domain.Abstractions
 {
+    public interface IAggregateRoot
+    {
+    }
 }

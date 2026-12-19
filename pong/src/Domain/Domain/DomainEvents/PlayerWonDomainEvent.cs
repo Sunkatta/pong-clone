@@ -1,18 +1,23 @@
-public class PlayerWonDomainEvent : IDomainEvent
+namespace Pong.Domain.DomainEvents
 {
-    public PlayerWonDomainEvent(string winnerPlayerId, string winnerPlayerUsername, string loserPlayerId, string loserPlayerUsername)
+    using Pong.Domain.Abstractions;
+    
+    public class PlayerWonDomainEvent : IDomainEvent
     {
-        this.WinnerPlayerId = winnerPlayerId;
-        this.WinnerPlayerUsername = winnerPlayerUsername;
-        this.LoserPlayerId = loserPlayerId;
-        this.LoserPlayerUsername = loserPlayerUsername;
+        public PlayerWonDomainEvent(string winnerPlayerId, string winnerPlayerUsername, string loserPlayerId, string loserPlayerUsername)
+        {
+            this.WinnerPlayerId = winnerPlayerId;
+            this.WinnerPlayerUsername = winnerPlayerUsername;
+            this.LoserPlayerId = loserPlayerId;
+            this.LoserPlayerUsername = loserPlayerUsername;
+        }
+
+        public string WinnerPlayerId { get; }
+
+        public string WinnerPlayerUsername { get; }
+
+        public string LoserPlayerId { get; }
+
+        public string LoserPlayerUsername { get; }
     }
-
-    public string WinnerPlayerId { get; }
-
-    public string WinnerPlayerUsername { get; }
-
-    public string LoserPlayerId { get; }
-
-    public string LoserPlayerUsername { get; }
 }

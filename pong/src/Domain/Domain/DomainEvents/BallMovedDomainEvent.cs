@@ -1,9 +1,15 @@
-public class BallMovedDomainEvent : IDomainEvent
+namespace Pong.Domain.DomainEvents
 {
-    public BallMovedDomainEvent(Position2DValueObject newPosition)
-    {
-        this.NewPosition = newPosition;
-    }
+    using Pong.Domain.Abstractions;
+    using Pong.Domain.ValueObjects;
 
-    public Position2DValueObject NewPosition { get; }
+    public class BallMovedDomainEvent : IDomainEvent
+    {
+        public BallMovedDomainEvent(Position2DValueObject newPosition)
+        {
+            this.NewPosition = newPosition;
+        }
+
+        public Position2DValueObject NewPosition { get; }
+    }
 }

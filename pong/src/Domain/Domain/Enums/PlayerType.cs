@@ -1,5 +1,8 @@
-public enum PlayerType
+namespace Pong.Domain.Enums
 {
-    Player1,
-    Player2,
+    public enum PlayerType
+    {
+        Player1,
+        Player2,
+    }
 }

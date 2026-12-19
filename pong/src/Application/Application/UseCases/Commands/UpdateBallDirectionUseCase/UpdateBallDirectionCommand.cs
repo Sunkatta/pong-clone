@@ -1,3 +1,5 @@
+using Pong.Domain.Enums;
+
 public class UpdateBallDirectionCommand
 {
     public UpdateBallDirectionCommand(string gameId, (float x, float y) newDirection, bool isHitByPlayer)

@@ -1,3 +1,4 @@
+using Pong.Domain.DomainEvents;
 using System;
 
 public class PlayerScoredDomainEventHandler : IDomainEventHandler<PlayerScoredDomainEvent>

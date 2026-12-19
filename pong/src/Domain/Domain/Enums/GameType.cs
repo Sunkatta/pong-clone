@@ -1,5 +1,8 @@
-public enum GameType
+namespace Pong.Domain.Enums
 {
-    LocalPvp,
-    OnlinePvp,
+    public enum GameType
+    {
+        LocalPvp,
+        OnlinePvp,
+    }
 }

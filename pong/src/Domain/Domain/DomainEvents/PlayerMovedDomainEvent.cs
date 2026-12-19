@@ -1,12 +1,18 @@
-public class PlayerMovedDomainEvent : IDomainEvent
+namespace Pong.Domain.DomainEvents
 {
-    public PlayerMovedDomainEvent(string playerId, Position2DValueObject newPlayerPosition)
+    using Pong.Domain.Abstractions;
+    using Pong.Domain.ValueObjects;
+
+    public class PlayerMovedDomainEvent : IDomainEvent
     {
-        this.PlayerId = playerId;
-        this.NewPlayerPosition = newPlayerPosition;
+        public PlayerMovedDomainEvent(string playerId, Position2DValueObject newPlayerPosition)
+        {
+            this.PlayerId = playerId;
+            this.NewPlayerPosition = newPlayerPosition;
+        }
+
+        public string PlayerId { get; }
+
+        public Position2DValueObject NewPlayerPosition { get; }
     }
-
-    public string PlayerId { get; }
-
-    public Position2DValueObject NewPlayerPosition { get; }
 }

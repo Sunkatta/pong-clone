@@ -6,7 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Domain\Domain\Domain.csproj" />
+    <ProjectReference Include="..\..\Domain\Domain\Pong.Domain.csproj" />
   </ItemGroup>
 
 </Project>

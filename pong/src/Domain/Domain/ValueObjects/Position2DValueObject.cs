@@ -1,12 +1,15 @@
-public readonly struct Position2DValueObject
+namespace Pong.Domain.ValueObjects
 {
-    public Position2DValueObject(float x, float y)
+    public readonly struct Position2DValueObject
     {
-        this.X = x;
-        this.Y = y;
+        public Position2DValueObject(float x, float y)
+        {
+            this.X = x;
+            this.Y = y;
+        }
+
+        public float X { get; }
+
+        public float Y { get; }
     }
-
-    public float X { get; }
-
-    public float Y { get; }
 }

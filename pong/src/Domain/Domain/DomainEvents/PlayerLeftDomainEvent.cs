@@ -1,12 +1,17 @@
-public class PlayerLeftDomainEvent : IDomainEvent
+namespace Pong.Domain.DomainEvents
 {
-    public PlayerLeftDomainEvent(string playerId, string username)
+    using Pong.Domain.Abstractions;
+
+    public class PlayerLeftDomainEvent : IDomainEvent
     {
-        this.PlayerId = playerId;
-        this.Username = username;
+        public PlayerLeftDomainEvent(string playerId, string username)
+        {
+            this.PlayerId = playerId;
+            this.Username = username;
+        }
+
+        public string PlayerId { get; }
+
+        public string Username { get; }
     }
-
-    public string PlayerId { get; }
-
-    public string Username { get; }
 }

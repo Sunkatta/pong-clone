@@ -1,3 +1,5 @@
+using Pong.Domain.Aggregates;
+
 public class GameService : IGameService
 {
     private GameAggregate gameAggregate;

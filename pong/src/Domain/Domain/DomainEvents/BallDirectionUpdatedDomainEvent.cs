@@ -1,12 +1,18 @@
-public class BallDirectionUpdatedDomainEvent : IDomainEvent
+namespace Pong.Domain.DomainEvents
 {
-    public BallDirectionUpdatedDomainEvent(Position2DValueObject newDirection, float newSpeed)
+    using Pong.Domain.Abstractions;
+    using Pong.Domain.ValueObjects;
+
+    public class BallDirectionUpdatedDomainEvent : IDomainEvent
     {
-        this.NewDirection = newDirection;
-        this.NewSpeed = newSpeed;
+        public BallDirectionUpdatedDomainEvent(Position2DValueObject newDirection, float newSpeed)
+        {
+            this.NewDirection = newDirection;
+            this.NewSpeed = newSpeed;
+        }
+
+        public Position2DValueObject NewDirection { get; }
+
+        public float NewSpeed { get; }
     }
-
-    public Position2DValueObject NewDirection { get; }
-
-    public float NewSpeed { get; }
 }

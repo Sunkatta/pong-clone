@@ -1,12 +1,18 @@
-public class PlayerScoredDomainEvent : IDomainEvent
+namespace Pong.Domain.DomainEvents
 {
-    public PlayerScoredDomainEvent(PlayerType playerType, int playerNewScore)
+    using Pong.Domain.Abstractions;
+    using Pong.Domain.Enums;
+
+    public class PlayerScoredDomainEvent : IDomainEvent
     {
-        this.PlayerType = playerType;
-        this.PlayerNewScore = playerNewScore;
+        public PlayerScoredDomainEvent(PlayerType playerType, int playerNewScore)
+        {
+            this.PlayerType = playerType;
+            this.PlayerNewScore = playerNewScore;
+        }
+
+        public PlayerType PlayerType { get; }
+
+        public int PlayerNewScore { get; }
     }
-
-    public PlayerType PlayerType { get; }
-
-    public int PlayerNewScore { get; }
 }

@@ -1,3 +1,4 @@
+using Pong.Domain.Enums;
 using Unity.Netcode;
 
 public class LocalPlayerNetworkModel : INetworkSerializable

@@ -1,3 +1,6 @@
+using Pong.Domain.Aggregates;
+using Pong.Domain.Enums;
+using Pong.Domain.ValueObjects;
 using System;
 
 public class UpdateBallDirectionUseCase : IUpdateBallDirectionUseCase

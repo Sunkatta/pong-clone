@@ -1,23 +1,27 @@
-using System.Collections.Generic;
-
-public abstract class Entity
+namespace Pong.Domain.Abstractions
 {
-    private readonly List<IDomainEvent> domainEvents;
+    using System.Collections.Generic;
 
-    protected Entity()
+    public abstract class Entity
     {
-        this.domainEvents = new List<IDomainEvent>();
+        private readonly List<IDomainEvent> domainEvents;
+
+        protected Entity()
+        {
+            this.domainEvents = new List<IDomainEvent>();
+        }
+
+        public IReadOnlyCollection<IDomainEvent> DomainEvents => domainEvents?.AsReadOnly();
+
+        public void AddDomainEvent(IDomainEvent domainEvent)
+        {
+            domainEvents.Add(domainEvent);
+        }
+
+        public void ClearDomainEvents()
+        {
+            domainEvents?.Clear();
+        }
     }
 
-    public IReadOnlyCollection<IDomainEvent> DomainEvents => domainEvents?.AsReadOnly();
-
-    public void AddDomainEvent(IDomainEvent domainEvent)
-    {
-        domainEvents.Add(domainEvent);
-    }
-
-    public void ClearDomainEvents()
-    {
-        domainEvents?.Clear();
-    }
 }

@@ -1,3 +1,5 @@
+using Pong.Domain.Enums;
+
 public class CreateGameCommand
 {
     public CreateGameCommand(

@@ -1,3 +1,6 @@
-public interface IDomainEvent
+namespace Pong.Domain.Abstractions
 {
+    public interface IDomainEvent
+    {
+    }
 }

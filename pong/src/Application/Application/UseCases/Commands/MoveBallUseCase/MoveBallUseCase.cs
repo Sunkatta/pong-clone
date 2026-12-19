@@ -1,3 +1,5 @@
+using Pong.Domain.Aggregates;
+using Pong.Domain.ValueObjects;
 using System;
 
 public class MoveBallUseCase : IMoveBallUseCase

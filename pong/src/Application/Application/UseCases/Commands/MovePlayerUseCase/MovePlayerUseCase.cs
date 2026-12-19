@@ -1,3 +1,4 @@
+using Pong.Domain.Aggregates;
 using System;
 
 public class MovePlayerUseCase : IMovePlayerUseCase

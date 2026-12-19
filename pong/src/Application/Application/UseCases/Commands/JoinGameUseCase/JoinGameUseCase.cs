@@ -1,3 +1,5 @@
+using Pong.Domain.Aggregates;
+using Pong.Domain.Entities;
 using System;
 
 public class JoinGameUseCase : IJoinGameUseCase
