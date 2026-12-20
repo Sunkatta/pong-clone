@@ -1,12 +1,16 @@
-using Pong.Domain.DomainEvents;
-using System;
-
-public class PlayerJoinedDomainEventHandler : IDomainEventHandler<PlayerJoinedDomainEvent>
+namespace Pong.Infrastructure.DomainEventHandlers
 {
-    public event Action<PlayerJoinedDomainEvent> PlayerJoined;
+    using Pong.Domain.DomainEvents;
+    using Pong.Infrastructure.Interfaces;
+    using System;
 
-    public void Handle(PlayerJoinedDomainEvent domainEvent)
+    public class PlayerJoinedDomainEventHandler : IDomainEventHandler<PlayerJoinedDomainEvent>
     {
-        this.PlayerJoined(domainEvent);
+        public event Action<PlayerJoinedDomainEvent> PlayerJoined;
+
+        public void Handle(PlayerJoinedDomainEvent domainEvent)
+        {
+            this.PlayerJoined(domainEvent);
+        }
     }
 }

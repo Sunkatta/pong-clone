@@ -7,7 +7,7 @@
     <Project Path="src/Domain/Domain/Pong.Domain.csproj" Id="95c04bac-6e10-47ff-b828-32b739680bc9" />
   </Folder>
   <Folder Name="/src/Infrastructure/">
-    <Project Path="src/Infrastructure/Infrastructure/Infrastructure.csproj" Id="3c324323-7ead-4c3e-9df9-3d5c857927b1" />
+    <Project Path="src/Infrastructure/Infrastructure/Pong.Infrastructure.csproj" Id="3c324323-7ead-4c3e-9df9-3d5c857927b1" />
   </Folder>
   <Folder Name="/src/Persistence/">
     <Project Path="src/Persistence/Persistence/Pong.Persistence.csproj" Id="460283b7-49b8-43de-8af3-b19a1c1ebaee" />

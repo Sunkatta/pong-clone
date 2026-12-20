@@ -1,12 +1,16 @@
-using Pong.Domain.DomainEvents;
-using System;
-
-public class BallMovedDomainEventHandler : IDomainEventHandler<BallMovedDomainEvent>
+namespace Pong.Infrastructure.DomainEventHandlers
 {
-    public event Action<BallMovedDomainEvent> BallMoved;
+    using Pong.Domain.DomainEvents;
+    using Pong.Infrastructure.Interfaces;
+    using System;
 
-    public void Handle(BallMovedDomainEvent domainEvent)
+    public class BallMovedDomainEventHandler : IDomainEventHandler<BallMovedDomainEvent>
     {
-        this.BallMoved?.Invoke(domainEvent);
+        public event Action<BallMovedDomainEvent> BallMoved;
+
+        public void Handle(BallMovedDomainEvent domainEvent)
+        {
+            this.BallMoved?.Invoke(domainEvent);
+        }
     }
 }

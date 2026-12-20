@@ -1,6 +1,9 @@
-using Pong.Domain.Abstractions;
-
-public interface IDomainEventHandler<in T> where T : IDomainEvent
+namespace Pong.Infrastructure.Interfaces
 {
-    void Handle(T domainEvent);
+    using Pong.Domain.Abstractions;
+
+    public interface IDomainEventHandler<in T> where T : IDomainEvent
+    {
+        void Handle(T domainEvent);
+    }
 }

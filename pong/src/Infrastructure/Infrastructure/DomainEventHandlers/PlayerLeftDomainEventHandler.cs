@@ -1,12 +1,16 @@
-using Pong.Domain.DomainEvents;
-using System;
-
-public class PlayerLeftDomainEventHandler : IDomainEventHandler<PlayerLeftDomainEvent>
+namespace Pong.Infrastructure.DomainEventHandlers
 {
-    public event Action<PlayerLeftDomainEvent> PlayerLeft;
+    using Pong.Domain.DomainEvents;
+    using Pong.Infrastructure.Interfaces;
+    using System;
 
-    public void Handle(PlayerLeftDomainEvent domainEvent)
+    public class PlayerLeftDomainEventHandler : IDomainEventHandler<PlayerLeftDomainEvent>
     {
-        this.PlayerLeft(domainEvent);
+        public event Action<PlayerLeftDomainEvent> PlayerLeft;
+
+        public void Handle(PlayerLeftDomainEvent domainEvent)
+        {
+            this.PlayerLeft(domainEvent);
+        }
     }
 }

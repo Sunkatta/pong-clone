@@ -1,12 +1,16 @@
-using Pong.Domain.DomainEvents;
-using System;
-
-public class BallDirectionUpdatedDomainEventHandler : IDomainEventHandler<BallDirectionUpdatedDomainEvent>
+namespace Pong.Infrastructure.DomainEventHandlers
 {
-    public event Action<BallDirectionUpdatedDomainEvent> BallDirectionUpdated;
+    using Pong.Domain.DomainEvents;
+    using Pong.Infrastructure.Interfaces;
+    using System;
 
-    public void Handle(BallDirectionUpdatedDomainEvent domainEvent)
+    public class BallDirectionUpdatedDomainEventHandler : IDomainEventHandler<BallDirectionUpdatedDomainEvent>
     {
-        this.BallDirectionUpdated(domainEvent);
+        public event Action<BallDirectionUpdatedDomainEvent> BallDirectionUpdated;
+
+        public void Handle(BallDirectionUpdatedDomainEvent domainEvent)
+        {
+            this.BallDirectionUpdated(domainEvent);
+        }
     }
 }

@@ -1,5 +1,6 @@
 using Pong.Domain.DomainEvents;
 using Pong.Domain.Enums;
+using Pong.Infrastructure.DomainEventHandlers;
 using Unity.Netcode;
 using UnityEngine;
 using VContainer;
