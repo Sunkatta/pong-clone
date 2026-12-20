@@ -1,0 +1,13 @@
+﻿<Project Sdk="Godot.NET.Sdk/4.8.0">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework Condition=" '$(GodotTargetPlatform)' == 'android' ">net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Domain\Domain\Pong.Domain.csproj" />
+    <ProjectReference Include="..\..\..\Application\Application\Pong.Application.csproj" />
+    <ProjectReference Include="..\..\..\Persistence\Persistence\Pong.Persistence.csproj" />
+    <ProjectReference Include="..\..\..\Infrastructure\Infrastructure\Pong.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
