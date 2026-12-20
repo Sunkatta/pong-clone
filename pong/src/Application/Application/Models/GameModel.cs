@@ -1,12 +1,15 @@
-public class GameModel
+namespace Pong.Application.Models
 {
-    public GameModel(string gameId, string ballId)
+    public class GameModel
     {
-        this.GameId = gameId;
-        this.BallId = ballId;
+        public GameModel(string gameId, string ballId)
+        {
+            this.GameId = gameId;
+            this.BallId = ballId;
+        }
+
+        public string GameId { get; set; }
+
+        public string BallId { get; set; }
     }
-
-    public string GameId { get; set; }
-
-    public string BallId { get; set; }
 }

@@ -1,4 +1,9 @@
-public interface ILeaveGameUseCase
+namespace Pong.Application.Interfaces.UseCases
 {
-    public void Execute(LeaveGameCommand leaveGameCommand);
+    using Pong.Application.UseCases;
+    
+    public interface ILeaveGameUseCase
+    {
+        public void Execute(LeaveGameCommand leaveGameCommand);
+    }
 }

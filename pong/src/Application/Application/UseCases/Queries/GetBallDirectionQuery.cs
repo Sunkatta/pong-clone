@@ -1,22 +1,27 @@
-using Pong.Domain.Aggregates;
-using System;
-
-public class GetBallDirectionQuery : IGetBallDirectionQuery
+namespace Pong.Application.UseCases
 {
-    private readonly IGameService gameService;
+    using Pong.Application.Boundaries;
+    using Pong.Application.Interfaces.UseCases;
+    using Pong.Domain.Aggregates;
+    using System;
 
-    public GetBallDirectionQuery(IGameService gameService)
+    public class GetBallDirectionQuery : IGetBallDirectionQuery
     {
-        this.gameService = gameService;
-    }
+        private readonly IGameService gameService;
 
-    public (float X, float Y) Execute(string gameId, string ballId)
-    {
-        GameAggregate gameAggregate = this.gameService.GetById(gameId)
-            ?? throw new InvalidOperationException($"Game with Id {gameId} not found");
+        public GetBallDirectionQuery(IGameService gameService)
+        {
+            this.gameService = gameService;
+        }
 
-        var ballDirection = gameAggregate.GetBallDirection(ballId);
+        public (float X, float Y) Execute(string gameId, string ballId)
+        {
+            GameAggregate gameAggregate = this.gameService.GetById(gameId)
+                ?? throw new InvalidOperationException($"Game with Id {gameId} not found");
 
-        return (ballDirection.X, ballDirection.Y);
+            var ballDirection = gameAggregate.GetBallDirection(ballId);
+
+            return (ballDirection.X, ballDirection.Y);
+        }
     }
 }

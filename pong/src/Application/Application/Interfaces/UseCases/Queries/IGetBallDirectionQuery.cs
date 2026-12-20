@@ -1,4 +1,7 @@
-public interface IGetBallDirectionQuery
+namespace Pong.Application.Interfaces.UseCases
 {
-    public (float X, float Y) Execute(string gameId, string ballId);    
+    public interface IGetBallDirectionQuery
+    {
+        public (float X, float Y) Execute(string gameId, string ballId);    
+    }
 }

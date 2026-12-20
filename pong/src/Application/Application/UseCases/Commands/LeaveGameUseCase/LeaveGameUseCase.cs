@@ -1,23 +1,28 @@
-using Pong.Domain.Aggregates;
-using System;
-
-public class LeaveGameUseCase : ILeaveGameUseCase
+namespace Pong.Application.UseCases
 {
-    private readonly IGameService gameService;
-    private readonly IDomainEventDispatcherService domainEventDispatcherService;
+    using Pong.Application.Boundaries;
+    using Pong.Application.Interfaces.UseCases;
+    using Pong.Domain.Aggregates;
+    using System;
 
-    public LeaveGameUseCase(IGameService gameService, IDomainEventDispatcherService domainEventDispatcherService)
+    public class LeaveGameUseCase : ILeaveGameUseCase
     {
-        this.gameService = gameService;
-        this.domainEventDispatcherService = domainEventDispatcherService;
-    }
+        private readonly IGameService gameService;
+        private readonly IDomainEventDispatcherService domainEventDispatcherService;
 
-    public void Execute(LeaveGameCommand leaveGameCommand)
-    {
-        GameAggregate gameAggregate = this.gameService.GetById(leaveGameCommand.GameId)
-            ?? throw new InvalidOperationException($"Game with Id {leaveGameCommand.GameId} not found");
+        public LeaveGameUseCase(IGameService gameService, IDomainEventDispatcherService domainEventDispatcherService)
+        {
+            this.gameService = gameService;
+            this.domainEventDispatcherService = domainEventDispatcherService;
+        }
 
-        gameAggregate.RemovePlayer(leaveGameCommand.PlayerId);
-        this.domainEventDispatcherService.Dispatch(gameAggregate);
+        public void Execute(LeaveGameCommand leaveGameCommand)
+        {
+            GameAggregate gameAggregate = this.gameService.GetById(leaveGameCommand.GameId)
+                ?? throw new InvalidOperationException($"Game with Id {leaveGameCommand.GameId} not found");
+
+            gameAggregate.RemovePlayer(leaveGameCommand.PlayerId);
+            this.domainEventDispatcherService.Dispatch(gameAggregate);
+        }
     }
 }

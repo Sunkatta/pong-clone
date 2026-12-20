@@ -1,5 +1,6 @@
 namespace Pong.Persistence.Services
 {
+    using Pong.Application.Boundaries;
     using Pong.Domain.Aggregates;
 
     public class GameService : IGameService

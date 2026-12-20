@@ -1,7 +1,7 @@
 <Solution>
   <Folder Name="/src/" />
   <Folder Name="/src/Application/">
-    <Project Path="src/Application/Application/Application.csproj" Id="2f99499f-2e61-48cc-ba0a-3349d0788c54" />
+    <Project Path="src/Application/Application/Pong.Application.csproj" Id="2f99499f-2e61-48cc-ba0a-3349d0788c54" />
   </Folder>
   <Folder Name="/src/Domain/">
     <Project Path="src/Domain/Domain/Pong.Domain.csproj" Id="95c04bac-6e10-47ff-b828-32b739680bc9" />

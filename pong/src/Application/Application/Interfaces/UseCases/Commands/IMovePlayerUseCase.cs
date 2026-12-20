@@ -1,4 +1,9 @@
-public interface IMovePlayerUseCase
+namespace Pong.Application.Interfaces.UseCases
 {
-    public void Execute(MovePlayerCommand movePlayerCommand);
+    using Pong.Application.UseCases;
+    
+    public interface IMovePlayerUseCase
+    {
+        public void Execute(MovePlayerCommand movePlayerCommand);
+    }
 }

@@ -1,5 +1,6 @@
 namespace Pong.Infrastructure.Services
 {
+    using Pong.Application.Boundaries;
     using Pong.Domain.Abstractions;
     using Pong.Domain.DomainEvents;
     using Pong.Infrastructure.Interfaces;

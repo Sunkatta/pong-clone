@@ -1,8 +1,11 @@
-using Pong.Domain.Aggregates;
-
-public interface IGameService
+namespace Pong.Application.Boundaries
 {
-    string Create(GameAggregate gameAggregate);
+    using Pong.Domain.Aggregates;
 
-    GameAggregate GetById(string id);
+    public interface IGameService
+    {
+        string Create(GameAggregate gameAggregate);
+
+        GameAggregate GetById(string id);
+    }
 }

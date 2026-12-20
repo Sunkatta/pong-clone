@@ -1,15 +1,18 @@
-public class JoinGameCommand
+namespace Pong.Application.UseCases
 {
-    public JoinGameCommand(string gameId, string playerId, string username)
+    public class JoinGameCommand
     {
-        this.GameId = gameId;
-        this.PlayerId = playerId;
-        this.Username = username;
+        public JoinGameCommand(string gameId, string playerId, string username)
+        {
+            this.GameId = gameId;
+            this.PlayerId = playerId;
+            this.Username = username;
+        }
+
+        public string GameId { get; }
+
+        public string PlayerId { get; }
+
+        public string Username { get; }
     }
-
-    public string GameId { get; }
-
-    public string PlayerId { get; }
-
-    public string Username { get; }
 }

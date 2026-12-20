@@ -1,4 +1,9 @@
-public interface IJoinGameUseCase
+namespace Pong.Application.Interfaces.UseCases
 {
-    public void Execute(JoinGameCommand joinMatchCommand);
+    using Pong.Application.UseCases;
+    
+    public interface IJoinGameUseCase
+    {
+        public void Execute(JoinGameCommand joinMatchCommand);
+    }
 }

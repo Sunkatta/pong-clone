@@ -1,4 +1,11 @@
-public interface ICreateGameUseCase
+namespace Pong.Application.Interfaces.UseCases
 {
-    GameModel Execute(CreateGameCommand createGameCommand);
+    using Pong.Application.Models;
+    using Pong.Application.UseCases;
+
+    public interface ICreateGameUseCase
+    {
+        GameModel Execute(CreateGameCommand createGameCommand);
+    }
+
 }

@@ -1,26 +1,31 @@
-using Pong.Domain.Aggregates;
-using Pong.Domain.Entities;
-using System;
-
-public class JoinGameUseCase : IJoinGameUseCase
+namespace Pong.Application.UseCases
 {
-    private readonly IGameService gameService;
-    private readonly IDomainEventDispatcherService domainEventDispatcherService;
+    using Pong.Application.Boundaries;
+    using Pong.Application.Interfaces.UseCases;
+    using Pong.Domain.Aggregates;
+    using Pong.Domain.Entities;
+    using System;
 
-    public JoinGameUseCase(IGameService gameService, IDomainEventDispatcherService domainEventDispatcherService)
+    public class JoinGameUseCase : IJoinGameUseCase
     {
-        this.gameService = gameService;
-        this.domainEventDispatcherService = domainEventDispatcherService;
-    }
+        private readonly IGameService gameService;
+        private readonly IDomainEventDispatcherService domainEventDispatcherService;
 
-    public void Execute(JoinGameCommand joinGameCommand)
-    {
-        GameAggregate gameAggregate = this.gameService.GetById(joinGameCommand.GameId)
-            ?? throw new InvalidOperationException($"Game with Id {joinGameCommand.GameId} not found");
+        public JoinGameUseCase(IGameService gameService, IDomainEventDispatcherService domainEventDispatcherService)
+        {
+            this.gameService = gameService;
+            this.domainEventDispatcherService = domainEventDispatcherService;
+        }
 
-        var playerEntity = new PlayerEntity(joinGameCommand.PlayerId, joinGameCommand.Username);
+        public void Execute(JoinGameCommand joinGameCommand)
+        {
+            GameAggregate gameAggregate = this.gameService.GetById(joinGameCommand.GameId)
+                ?? throw new InvalidOperationException($"Game with Id {joinGameCommand.GameId} not found");
 
-        gameAggregate.AddPlayer(playerEntity);
-        this.domainEventDispatcherService.Dispatch(gameAggregate);
+            var playerEntity = new PlayerEntity(joinGameCommand.PlayerId, joinGameCommand.Username);
+
+            gameAggregate.AddPlayer(playerEntity);
+            this.domainEventDispatcherService.Dispatch(gameAggregate);
+        }
     }
 }

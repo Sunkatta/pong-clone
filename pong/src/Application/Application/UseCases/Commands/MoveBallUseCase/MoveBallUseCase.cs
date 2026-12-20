@@ -1,24 +1,29 @@
-using Pong.Domain.Aggregates;
-using Pong.Domain.ValueObjects;
-using System;
-
-public class MoveBallUseCase : IMoveBallUseCase
+namespace Pong.Application.UseCases
 {
-    private readonly IGameService gameService;
-    private readonly IDomainEventDispatcherService domainEventDispatcherService;
+    using Pong.Application.Boundaries;
+    using Pong.Application.Interfaces.UseCases;
+    using Pong.Domain.Aggregates;
+    using Pong.Domain.ValueObjects;
+    using System;
 
-    public MoveBallUseCase(IGameService gameService, IDomainEventDispatcherService domainEventDispatcherService)
+    public class MoveBallUseCase : IMoveBallUseCase
     {
-        this.gameService = gameService;
-        this.domainEventDispatcherService = domainEventDispatcherService;
-    }
+        private readonly IGameService gameService;
+        private readonly IDomainEventDispatcherService domainEventDispatcherService;
 
-    public void Execute(MoveBallCommand moveBallCommand)
-    {
-        GameAggregate gameAggregate = this.gameService.GetById(moveBallCommand.GameId)
-            ?? throw new InvalidOperationException($"Game with Id {moveBallCommand.GameId} not found");
+        public MoveBallUseCase(IGameService gameService, IDomainEventDispatcherService domainEventDispatcherService)
+        {
+            this.gameService = gameService;
+            this.domainEventDispatcherService = domainEventDispatcherService;
+        }
 
-        gameAggregate.MoveBall(new Position2DValueObject(moveBallCommand.NewBallPosition.X, moveBallCommand.NewBallPosition.Y));
-        this.domainEventDispatcherService.Dispatch(gameAggregate);
+        public void Execute(MoveBallCommand moveBallCommand)
+        {
+            GameAggregate gameAggregate = this.gameService.GetById(moveBallCommand.GameId)
+                ?? throw new InvalidOperationException($"Game with Id {moveBallCommand.GameId} not found");
+
+            gameAggregate.MoveBall(new Position2DValueObject(moveBallCommand.NewBallPosition.X, moveBallCommand.NewBallPosition.Y));
+            this.domainEventDispatcherService.Dispatch(gameAggregate);
+        }
     }
 }

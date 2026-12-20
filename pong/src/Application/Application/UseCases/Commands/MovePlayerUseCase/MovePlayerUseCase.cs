@@ -1,23 +1,28 @@
-using Pong.Domain.Aggregates;
-using System;
-
-public class MovePlayerUseCase : IMovePlayerUseCase
+namespace Pong.Application.UseCases
 {
-    private readonly IGameService gameService;
-    private readonly IDomainEventDispatcherService domainEventDispatcherService;
+    using Pong.Application.Boundaries;
+    using Pong.Application.Interfaces.UseCases;
+    using Pong.Domain.Aggregates;
+    using System;
 
-    public MovePlayerUseCase(IGameService gameService, IDomainEventDispatcherService domainEventDispatcherService)
+    public class MovePlayerUseCase : IMovePlayerUseCase
     {
-        this.gameService = gameService;
-        this.domainEventDispatcherService = domainEventDispatcherService;
-    }
+        private readonly IGameService gameService;
+        private readonly IDomainEventDispatcherService domainEventDispatcherService;
 
-    public void Execute(MovePlayerCommand movePlayerCommand)
-    {
-        GameAggregate gameAggregate = this.gameService.GetById(movePlayerCommand.GameId)
-            ?? throw new InvalidOperationException($"Game with Id {movePlayerCommand.GameId} not found");
-        
-        gameAggregate.MovePlayer(movePlayerCommand.PlayerId, movePlayerCommand.NewY);
-        this.domainEventDispatcherService.Dispatch(gameAggregate);
+        public MovePlayerUseCase(IGameService gameService, IDomainEventDispatcherService domainEventDispatcherService)
+        {
+            this.gameService = gameService;
+            this.domainEventDispatcherService = domainEventDispatcherService;
+        }
+
+        public void Execute(MovePlayerCommand movePlayerCommand)
+        {
+            GameAggregate gameAggregate = this.gameService.GetById(movePlayerCommand.GameId)
+                ?? throw new InvalidOperationException($"Game with Id {movePlayerCommand.GameId} not found");
+
+            gameAggregate.MovePlayer(movePlayerCommand.PlayerId, movePlayerCommand.NewY);
+            this.domainEventDispatcherService.Dispatch(gameAggregate);
+        }
     }
 }

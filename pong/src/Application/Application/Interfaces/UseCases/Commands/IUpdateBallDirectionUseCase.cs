@@ -1,4 +1,9 @@
-public interface IUpdateBallDirectionUseCase
+namespace Pong.Application.Interfaces.UseCases
 {
-    public void Execute(UpdateBallDirectionCommand updateBallDirectionCommand);
+    using Pong.Application.UseCases;
+    
+    public interface IUpdateBallDirectionUseCase
+    {
+        public void Execute(UpdateBallDirectionCommand updateBallDirectionCommand);
+    }
 }

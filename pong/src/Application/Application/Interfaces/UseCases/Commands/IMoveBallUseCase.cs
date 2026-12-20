@@ -1,4 +1,9 @@
-public interface IMoveBallUseCase
+namespace Pong.Application.Interfaces.UseCases
 {
-    public void Execute(MoveBallCommand moveBallCommand);
+    using Pong.Application.UseCases;
+    
+    public interface IMoveBallUseCase
+    {
+        public void Execute(MoveBallCommand moveBallCommand);
+    }
 }
