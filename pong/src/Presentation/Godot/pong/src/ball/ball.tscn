@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cv3uioawfjrp1"]
+
+[ext_resource type="Script" uid="uid://72a2coci0ccp" path="res://src/ball/Ball.cs" id="1_lkyjl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0eb53"]
+radius = 8.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=2123208966]
+script = ExtResource("1_lkyjl")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1981721198]
+scale = Vector2(0.5, 0.5)
+polygon = PackedVector2Array(0, -32, 9, -31, 16, -28, 20, -25, 23, -22, 27, -17, 30, -10, 31, -7, 32, 0, 31, 8, 28, 16, 22, 23, 15, 28, 8, 31, 0, 32, -8, 31, -16, 28, -23, 22, -28, 16, -31, 8, -32, 0, -31, -8, -28, -16, -22, -23, -16, -28, -8, -31)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1531911900]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_0eb53")
