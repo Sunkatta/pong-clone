@@ -1,9 +1,38 @@
 [gd_scene format=3 uid="uid://c1gwf0s3xju66"]
 
+[ext_resource type="Script" uid="uid://nym1gndfo5gc" path="res://src/mainMenu/MainMenu.cs" id="1_6fkgr"]
 [ext_resource type="Theme" uid="uid://ci0vebxhmfjp7" path="res://src/assets/themes/uiTheme.tres" id="1_xlp7y"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dyurh"]
 bg_color = Color(0.22352941, 0.32941177, 0.49411765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6fkgr"]
+bg_color = Color(0.047058824, 0.105882354, 0.15686275, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ktyjg"]
+bg_color = Color(0.3882353, 0.50980395, 0.6901961, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0i1sp"]
+bg_color = Color(0.047058824, 0.105882354, 0.15686275, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6tgmd"]
+bg_color = Color(0.3882353, 0.50980395, 0.6901961, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [node name="MainMenu" type="Control" unique_id=481245867]
 layout_mode = 3
@@ -12,6 +41,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_6fkgr")
 
 [node name="Panel" type="Panel" parent="." unique_id=1269444628]
 layout_mode = 1
@@ -29,27 +59,40 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = -146.0
+offset_top = -124.0
+offset_right = 146.0
+offset_bottom = 124.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 20
 
 [node name="LocalPvpBtn" type="Button" parent="VBoxContainer" unique_id=9716508]
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("1_xlp7y")
+theme_override_styles/normal = SubResource("StyleBoxFlat_6fkgr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ktyjg")
 text = "LOCAL PVP"
 
 [node name="OnlinePvpBtn" type="Button" parent="VBoxContainer" unique_id=906654771]
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("1_xlp7y")
 disabled = true
 text = "ONLINE PVP"
 
 [node name="OptionsBtn" type="Button" parent="VBoxContainer" unique_id=584591596]
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("1_xlp7y")
 disabled = true
 text = "OPTIONS"
 
 [node name="QuitBtn" type="Button" parent="VBoxContainer" unique_id=122239684]
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("1_xlp7y")
+theme_override_styles/normal = SubResource("StyleBoxFlat_0i1sp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6tgmd")
 text = "QUIT"
