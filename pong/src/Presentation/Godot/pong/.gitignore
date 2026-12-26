@@ -10,6 +10,7 @@
 export.cfg
 export_credentials.cfg
 *.tmp
+Properties/launchSettings.json
 
 # Imported translations (automatically generated from CSV files)
 *.translation

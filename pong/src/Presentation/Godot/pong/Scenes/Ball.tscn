@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://cb88c0mfgcfkf"]
-
-[ext_resource type="Script" uid="uid://b1g38rq5rot3i" path="res://Scripts/BallController.cs" id="1_7nh6h"]
-
-[node name="Ball" type="Sprite2D" unique_id=669093663]
-script = ExtResource("1_7nh6h")
