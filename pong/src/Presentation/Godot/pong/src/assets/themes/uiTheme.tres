@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://ci0vebxhmfjp7"]
+
+[ext_resource type="FontFile" uid="uid://yqkf00yys2px" path="res://src/assets/fonts/Compacta Black Regular.otf" id="1_fixqt"]
+
+[resource]
+default_font = ExtResource("1_fixqt")

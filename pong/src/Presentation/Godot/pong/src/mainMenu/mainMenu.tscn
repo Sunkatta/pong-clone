@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c1gwf0s3xju66"]
+
+[ext_resource type="Theme" uid="uid://ci0vebxhmfjp7" path="res://src/assets/themes/uiTheme.tres" id="1_xlp7y"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dyurh"]
+bg_color = Color(0.22352941, 0.32941177, 0.49411765, 1)
+
+[node name="MainMenu" type="Control" unique_id=481245867]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1269444628]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dyurh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1814700895]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LocalPvpBtn" type="Button" parent="VBoxContainer" unique_id=9716508]
+layout_mode = 2
+theme = ExtResource("1_xlp7y")
+text = "LOCAL PVP"
+
+[node name="OnlinePvpBtn" type="Button" parent="VBoxContainer" unique_id=906654771]
+layout_mode = 2
+theme = ExtResource("1_xlp7y")
+disabled = true
+text = "ONLINE PVP"
+
+[node name="OptionsBtn" type="Button" parent="VBoxContainer" unique_id=584591596]
+layout_mode = 2
+theme = ExtResource("1_xlp7y")
+disabled = true
+text = "OPTIONS"
+
+[node name="QuitBtn" type="Button" parent="VBoxContainer" unique_id=122239684]
+layout_mode = 2
+theme = ExtResource("1_xlp7y")
+text = "QUIT"
