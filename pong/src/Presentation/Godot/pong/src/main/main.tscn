@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://qwuc6208eelc"]
+
+[ext_resource type="Texture2D" uid="uid://mckd2jw6gv14" path="res://src/main/pongBoard.png" id="1_ab7mr"]
+[ext_resource type="PackedScene" uid="uid://bksjj3he4yoji" path="res://src/playerPaddle/playerPaddle.tscn" id="2_ab7mr"]
+[ext_resource type="Script" uid="uid://72a2coci0ccp" path="res://src/ball/Ball.cs" id="2_djufw"]
+[ext_resource type="Script" uid="uid://dn14dsf44cy6e" path="res://src/goals/Goals.cs" id="4_djufw"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_djufw"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jkpqq"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jqarl"]
+size = Vector2(192, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_30cu5"]
+size = Vector2(192, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vanes"]
+size = Vector2(108.08334, 17.999992)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0eb53"]
+size = Vector2(108, 17.997925)
+
+[node name="world" type="Node2D" unique_id=952449582]
+position = Vector2(10, -412)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1831520016]
+layer = -1
+follow_viewport_enabled = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1350453399]
+anchors_preset = -1
+offset_right = 1280.0
+offset_bottom = 720.0
+scale = Vector2(0.89986366, 0.89988047)
+texture = ExtResource("1_ab7mr")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="CanvasLayer" unique_id=443422361]
+position = Vector2(585, 330)
+collision_layer = 2
+collision_mask = 5
+physics_material_override = SubResource("PhysicsMaterial_djufw")
+gravity_scale = 0.0
+script = ExtResource("2_djufw")
+
+[node name="Polygon2D" type="Polygon2D" parent="CanvasLayer/RigidBody2D" unique_id=226974791]
+scale = Vector2(0.5, 0.5)
+polygon = PackedVector2Array(0, -32, 9, -31, 16, -28, 20, -25, 23, -22, 27, -17, 30, -10, 31, -7, 32, 0, 31, 8, 28, 16, 22, 23, 15, 28, 8, 31, 0, 32, -8, 31, -16, 28, -23, 22, -28, 16, -31, 8, -32, 0, -31, -8, -28, -16, -22, -23, -16, -28, -8, -31)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/RigidBody2D" unique_id=1496519791]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_jkpqq")
+
+[node name="player1Paddle" parent="." unique_id=1695127753 groups=["players"] instance=ExtResource("2_ab7mr")]
+position = Vector2(-4, 356)
+scale = Vector2(0.5, 0.5)
+collision_mask = 4
+motion_mode = 1
+
+[node name="player2Paddle" parent="." unique_id=931084471 groups=["players"] instance=ExtResource("2_ab7mr")]
+position = Vector2(1062, 356)
+scale = Vector2(0.5, 0.5)
+collision_mask = 4
+motion_mode = 1
+
+[node name="walls" type="StaticBody2D" parent="." unique_id=1669746816]
+collision_layer = 4
+collision_mask = 2
+
+[node name="wallTop" type="CollisionShape2D" parent="walls" unique_id=1825429294]
+position = Vector2(566, 408)
+rotation = 3.1415925
+scale = Vector2(6, 1)
+shape = SubResource("RectangleShape2D_jqarl")
+
+[node name="wallBottom" type="CollisionShape2D" parent="walls" unique_id=766215446]
+position = Vector2(566, 1064)
+scale = Vector2(6, 1)
+shape = SubResource("RectangleShape2D_30cu5")
+
+[node name="goalLeft" type="StaticBody2D" parent="." unique_id=1082079016 groups=["goals"]]
+script = ExtResource("4_djufw")
+
+[node name="goalLeft" type="CollisionShape2D" parent="goalLeft" unique_id=2010919806 groups=["goals"]]
+position = Vector2(-18.999996, 736.25)
+rotation = 1.5707964
+scale = Vector2(6, 1)
+shape = SubResource("RectangleShape2D_vanes")
+
+[node name="goalRight" type="StaticBody2D" parent="." unique_id=1934477155 groups=["goals"]]
+script = ExtResource("4_djufw")
+
+[node name="goalRight" type="CollisionShape2D" parent="goalRight" unique_id=1486906562 groups=["goals"]]
+position = Vector2(1150.9993, 735.9999)
+rotation = -1.570887
+scale = Vector2(6, 1)
+shape = SubResource("RectangleShape2D_0eb53")

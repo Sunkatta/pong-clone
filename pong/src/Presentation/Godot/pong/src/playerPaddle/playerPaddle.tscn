@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bksjj3he4yoji"]
+
+[ext_resource type="Script" uid="uid://dsfga6wdq1ivc" path="res://src/playerPaddle/PlayerPaddle.cs" id="1_xaxni"]
+[ext_resource type="Texture2D" uid="uid://d06tknhunr4de" path="res://src/playerPaddle/pongPaddle.png" id="2_xaxni"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0eb53"]
+size = Vector2(70.72029, 428.74997)
+
+[node name="playerPaddle" type="CharacterBody2D" unique_id=1695127753]
+position = Vector2(40, -406)
+slide_on_ceiling = false
+script = ExtResource("1_xaxni")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=107602008]
+light_mask = 2
+position = Vector2(74.725, 749.3577)
+scale = Vector2(0.60299146, 0.814)
+texture = ExtResource("2_xaxni")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=269097543]
+position = Vector2(75.00001, 749.5)
+scale = Vector2(1.01, 0.8)
+shape = SubResource("RectangleShape2D_0eb53")
